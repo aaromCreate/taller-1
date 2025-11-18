@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>PRINCIPAL</title>
+</head>
+<body>
+    <div class="contenedor">
+        <header id="header">
+            <h1>Empresa</h1>
+        </header>
+        <nav id="barra">
+        <ul>
+            <li><a href="navbar.html">Inicio</a></li>
+            <li><a href="Entrada.html">Parque de Diversiones</a></li>
+            <li><a href="Empresa.html">Empresa - Codigo</a></li>
+            <li><a href="Coordenadas.html">Coordenadas (x,y)</a></li>
+            <li><a href="Clima.html">Clima</a></li>
+        </ul>
+        </nav>
+        <h3>Introduce un código de 3 cifras</h3s>
+        <form id="formEmpresa" class="col" onsubmit="clasificarCodigo(); return false;">
+            <div class="col-12">
+                <label for="codigo" class="form-label">Codigo</label>
+                <input type="text" id="codigo" class="form-control" placeholder="Coloque su codigo" required>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Clasificar</button>
+            </div>
+        </form>
+        <div id="mensaje"></div>
+    </div>
+    <script>
+        function clasificarCodigo() {
+            const codigo = document.getElementById("codigo").value;
+            if (codigo.length !== 3 || isNaN(codigo)) {
+                mostrarMensaje('warning', 'Ingrese un código válido de 3 números');
+                return;
+            }
+            const digitos = codigo.split("");
+            let pares = 0;
+            digitos.forEach(d => {
+                if (parseInt(d) % 2 === 0) {
+                    pares++;}
+                });
+                if (pares === 3) { mostrarMensaje('success', 'Categoria: Director General'); }
+                else if (pares === 2) { mostrarMensaje('success', 'Categoria: Directivo'); }
+                else if (pares === 1) { mostrarMensaje('success', 'Categoria: Staff'); } 
+                else { mostrarMensaje('success', 'Categoria: Seguridad'); }
+        }
+        
+        function mostrarMensaje(tipo, texto) {
+            const mensaje = document.getElementById("mensaje");
+            mensaje.className = `alert alert-${tipo}`;
+            mensaje.textContent = texto;
+        }
+
+    </script>
+</body>
+</html>

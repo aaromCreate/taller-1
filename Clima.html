@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>PRINCIPAL</title>
+</head>
+<body>
+    <div class="contenedor">
+        <header id="header">
+            <h1>Clima</h1>
+        </header>
+        <nav id="barra">
+        <ul>
+            <li><a href="navbar.html">Inicio</a></li>
+            <li><a href="Entrada.html">Parque de Diversiones</a></li>
+            <li><a href="Empresa.html">Empresa - Codigo</a></li>
+            <li><a href="Coordenadas.html">Coordenadas (x,y)</a></li>
+            <li><a href="Clima.html">Clima</a></li>
+        </ul>
+    </nav>
+    <h3>Estado del Clima</h3>
+    <form id="formClimatologia" class="col" onsubmit="determinarClima(); return false;">
+            <div class="col-12">
+                <label for="nombre" class="form-label">Temperatura</label>
+                <input type="number" id="temperatura" class="form-control" placeholder="Temperatura (°C) " required>
+            </div>
+            <div class="col-12">
+                <label for="descripcion" class="form-label">Humedad</label>
+                <input type="number" id="humedad" class="form-control" placeholder="Humedad relativa (%) " required>
+                <p>No coloque %</p>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Determinar </button>
+            </div>
+        </form>
+        <div id="mensaje"></div>
+    </div>
+    <script>
+        function determinarClima() {
+            const temperatura = document.getElementById("temperatura").value;
+            const humedad = document.getElementById("humedad").value;
+            let mensaje;
+            if (temperatura < 10) {
+                let = "Clima frío";
+            }
+            else if (temperatura >= 10 && temperatura <= 25) {
+                if (humedad < 60) {
+                    let = "Clima templado y seco";
+                } else {
+                    let = "Clima templado y húmedo";
+                }
+            }
+            else if (temperatura >= 26 && temperatura <= 35) {
+                let = "Clima cálido";
+            }
+            else if (temperatura > 35) {
+                let = "Clima caluroso extremo, mantente hidratado";
+            }
+            else {
+                mostrarMensaje('warning','Valores fuera de rango, verifica los datos');
+            }
+            mostrarMensaje('success',let)
+        }
+        function mostrarMensaje(tipo, texto) {
+            const mensaje = document.getElementById("mensaje");
+            mensaje.className = `alert alert-${tipo}`;
+            mensaje.textContent = texto;
+        }
+    </script>
+</body>
+</html>

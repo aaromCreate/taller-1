@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>PRINCIPAL</title>
+</head>
+<body>
+    <div class="contenedor">
+        <header id="header">
+            <h1>Parque de diversiones</h1>
+        </header>
+        <nav id="barra">
+        <ul>
+            <li><a href="navbar.html">Inicio</a></li>
+            <li><a href="Entrada.html">Parque de Diversiones</a></li>
+            <li><a href="Empresa.html">Empresa - Codigo</a></li>
+            <li><a href="Coordenadas.html">Coordenadas (x,y)</a></li>
+            <li><a href="Clima.html">Clima</a></li>
+        </ul>
+        </nav>
+        <h3> Tiquetera</h3>
+        <div id="mensaje"></div>
+        <form id="formEntradas" class="col" onsubmit="verificarEdad(); return false;">
+            <div class="col">
+                <label for="edad" class="form-label">Edad</label>
+                <input type="number" id="edad" class="form-control" placeholder="Coloque su edad" required>
+            </div>
+            <div class="col">
+                <button type="submit" class="btn btn-primary">Comprar </button>
+            </div>
+        </form>
+    </div>
+    <script>
+        async function verificarEdad() {
+            const Edad = parseInt(document.getElementById("edad").value);
+
+            if (isNaN(Edad)) {
+                mostrarMensaje('warning', 'Ingrese un número válido');
+                return;
+            }
+            if(Edad <=1){
+                mostrarMensaje('info','No se aceptan niños menores a 1 año');
+            }
+            else if (Edad > 1 && Edad < 4) {
+                mostrarMensaje('info', 'Su boleto de entrada es GRATIS');
+            }
+            else if (Edad >= 4 && Edad <= 8) {
+                mostrarMensaje('success', 'El costo del boleto es: $2.00');
+            }
+            else if (Edad >= 9 && Edad <= 16) {
+                mostrarMensaje('success', 'El costo del boleto es: $5.00');
+            }
+            else if (Edad >= 17 && Edad <= 35) {
+                mostrarMensaje('success', 'El costo del boleto es: $7.00');
+            }
+            else {
+                mostrarMensaje('success', 'El costo del boleto es: $10.00');
+            }
+        }
+        function mostrarMensaje(tipo, texto) {
+            const mensaje = document.getElementById("mensaje");
+            mensaje.className = `alert alert-${tipo}`;
+            mensaje.textContent = texto;
+        }
+    </script>
+    
+</body>
+</html>
